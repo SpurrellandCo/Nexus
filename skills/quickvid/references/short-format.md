@@ -100,8 +100,9 @@ Then run the inventory so the new clips are in it: `node QV/scripts/inventory.mj
 ## 5. Shot plan and render
 
 Write `.quickvid/plan.json` (quickvid's format: a line may have several weighted cuts; `focusX`, `focusY` and `zoom`
-steer the vertical crop; a clip that is already 1080x1920 needs none; the end card's line gets `"caption": false`)
-and render:
+steer the vertical crop; a clip that is already 1080x1920 needs none; the end card's line gets `"caption": false`;
+a line whose button or result sits where the captions go gets `"captionY": 0.56` on its first cut, the captions' top
+as a fraction of the frame height, between 0.15 and 0.8) and render:
 
 ```
 node QV/scripts/render.mjs "<Content>" --name=<slug> --platform=reel --narration="<Content>/.quickvid/narration"

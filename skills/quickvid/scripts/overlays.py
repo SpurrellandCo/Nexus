@@ -28,6 +28,8 @@ of the line. Kinds:
   chip   - pill that pops in; style "light" (white, left) or "accent" (accent, centred)
   center - big centred word; style "accent" for the accent colour; optional tick
   stack  - centred two-line statement (a white, b accent)
+  shade  - a dark band across the frame from y0 to y1 (default 0 to 1000) with a soft lower edge, so text reads
+           over a busy screen recording; alpha 0-1 (default 0.65). List it before the overlays it sits behind.
 Keep text out of the platform UI: nothing above y=250 or below y=1550 except deliberate end-card text.
 """
 import json
@@ -143,6 +145,13 @@ def draw(d, o, t, accent):
         ms.shadow_text(d, (cx, y), o["text"], f, col, a, "mm")
         if o.get("tick"):
             ms.tick(d, cx + d.textlength(o["text"], font=f) / 2 + 30 * SS, y, 80 * SS, accent, a)
+    elif k == "shade":
+        y0, y1, feather = o.get("y0", 0), o.get("y1", 1000), 80
+        base = o.get("alpha", 0.65) * a
+        d.rectangle([0, y0 * SS, W * SS, (y1 - feather) * SS], fill=(10, 11, 13, int(255 * base)))
+        for i in range(feather):  # the lower edge fades out instead of cutting across the recording
+            yy = (y1 - feather + i) * SS
+            d.rectangle([0, yy, W * SS, yy + SS], fill=(10, 11, 13, int(255 * base * (1 - i / feather))))
     elif k == "stack":
         rise = (1 - ms.ease(since / 0.35)) * 50 * SS
         y = o.get("y", 380) * SS + rise

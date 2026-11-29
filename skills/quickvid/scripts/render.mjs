@@ -57,6 +57,8 @@ const CAPTION_BOTTOM = 0.25;
 /** Each caption fades up over this long, rising a little as it lands. Deliberate, rather than an effect. */
 const CAPTION_FADE = 0.12;
 const CAPTION_RISE = 14;
+/** How high or low a plan may move one line's captions (`captionY`, a fraction of the frame height from the top). */
+const CAPTION_Y_RANGE = [0.15, 0.8];
 /**
  * Overlays — the product's name, a measurement, how it prints — sit in the top third, clear of the captions below
  * and of the platform's own interface above. They slide in behind a rule that wipes out ahead of them.
@@ -150,12 +152,28 @@ function cues(lines, gap) {
     let offset = 0;
     for (const [n, text] of chunks.entries()) {
       const span = (spoken * weights[n]) / total;
-      out.push({ start: at + offset, end: at + offset + span, text });
+      out.push({ start: at + offset, end: at + offset + span, text, y: line.captionY });
       offset += span;
     }
     at += line.seconds;
   }
   return out;
+}
+
+/**
+ * A line's own caption height, when its shot needs the usual spot: a screen recording whose button or result sits
+ * right where the captions go. `captionY` on the line's first cut is a fraction of the frame height, measured from the
+ * top to the caption's top; anything outside CAPTION_Y_RANGE would put it under the platform's own buttons.
+ */
+function captionHeight(cuts, lineNumber) {
+  const value = cuts[0].captionY;
+  if (value === undefined || value === null) return null;
+  const y = Number(value);
+  const [low, high] = CAPTION_Y_RANGE;
+  if (!Number.isFinite(y) || y < low || y > high) {
+    fail(`line ${lineNumber}: captionY must be a fraction of the frame height between ${low} and ${high} (got ${value})`);
+  }
+  return y;
 }
 
 const srt = (list) => `${list.map((c, i) => `${i + 1}\n${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}\n`).join('\n')}\n`;
@@ -192,7 +210,7 @@ async function burn(list, dir, height) {
         `bordercolor=black@0.85`,
         // Every expression is quoted: a bare comma inside one would end the filter and break the whole chain.
         `x='(w-text_w)/2'`,
-        `y='${base}+${CAPTION_RISE}*(1-min(${since}/${CAPTION_FADE},1))'`,
+        `y='${cue.y ? Math.round(height * cue.y) : base}+${CAPTION_RISE}*(1-min(${since}/${CAPTION_FADE},1))'`,
         `alpha='min(${since}/${CAPTION_FADE},1)'`,
         `enable='between(t,${cue.start.toFixed(3)},${cue.end.toFixed(3)})'`,
       ].join(':'),
@@ -363,7 +381,13 @@ const main = async () => {
     if (!Number.isFinite(spokenSeconds) || spokenSeconds <= 0) fail(`could not read the length of ${narration[index]}`);
     // The last line needs no trailing pause; every other line holds for the gap that follows it.
     const seconds = index === used.length - 1 ? spokenSeconds : spokenSeconds + gap;
-    lines.push({ spokenSeconds, seconds, text: cuts.find((c) => c.text)?.text ?? '', caption: cuts[0].caption !== false });
+    lines.push({
+      spokenSeconds,
+      seconds,
+      text: cuts.find((c) => c.text)?.text ?? '',
+      caption: cuts[0].caption !== false,
+      captionY: captionHeight(cuts, lineNumber),
+    });
 
     // The line's time is split between its cuts, by `weight` when the plan gives one. Rounding is taken off the
     // last cut so the cuts always add up to the line exactly, and the picture cannot drift from the voice.
