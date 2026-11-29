@@ -177,7 +177,7 @@ The usual way through is the `voice-train` skill (`/voice-train`): train, blind 
 
 | Command | What it does |
 |---|---|
-| `train <profile> [--epochs 3] [--lr 2e-5] [--seed 42]` | Trains the next version (`v1`, `v2`, …) from **every** ready clip (auto or checked), always starting from the base model. The default take is the reference recording. Nothing switches. |
+| `train <profile> [--epochs 10] [--lr 2e-6] [--seed 42]` | Trains the next version (`v1`, `v2`, …) from **every** ready clip (auto or checked), always starting from the base model. The default take is the reference recording. Nothing switches. The defaults are upstream's step-by-step setting; don't raise `--lr` toward upstream's quick-start 2e-5 (see below). |
 | `compare <profile> <version>` | Blind A/B test: three lines (or `--text "..."`) in the current voice and in the version, with seed 42 for both. `--answer A,B,-` records picks typed in the conversation (one per line, `-` for can't tell), then reveals which side was which and counts how many lines each voice won. `--reveal` reveals without recording. |
 | `listen <profile> [--minutes 30]` | Serves the newest unanswered test on 127.0.0.1 (under a random token; only its clips) and opens it in the browser. You pick A, B, or can't tell per line, submit, see the reveal, and, if the new version won, click **Switch** or **Keep**. The command waits until you're done (or for `--minutes` idle) and prints the outcome. The `voice-listen` skill (`/voice-listen`) wraps it. |
 | `use-version <profile> <version\|takes>` | Narrate with a version (sets `activeVersion` in `profile.json`), or go back to cloning from the takes. Switching re-renders narration the next time it's generated. |
@@ -211,6 +211,8 @@ mkdir -p "$R/finetuning" && curl -fsSL -o "$R/finetuning/dataset.py" \
 - **v1:** 18 clips (2 min 1 s), 3 epochs. It trained in 20 s, with loss falling 12.3 → 8.9 → 8.0 and memory peaking at 25.7 GB.
 - **Loading:** Nexus's own worker loaded v1 directly (`custom_voice`, 1.7 s to load).
 - **Speech:** in the comparison, all six lines (both voices) were transcribed back word for word by Whisper.
+- **2e-5 breaks on real data (2026-11-28):** 133 clips (11 min 34 s), 3 epochs at 2e-5, about 100 updates. Loss fell normally (8.9 → 5.7), but the version produced loud, unbroken noise that never stopped (328 s for a 6 s line), in mlx-audio and in upstream's PyTorch inference alike, so the weights themselves were broken. `compare` refused it.
+- **2e-6 × 10 epochs works (2026-11-29):** the same 133 clips trained in 891 s (about 80 s per minute of audio), peak 17.9 GB, loss 12.5 → 7.8 and levelling off. Every line stopped on time, and it won the blind listening test 3–0 against the cloned voice.
 - **Not verified:** whether a version *sounds like you*. That's what the listening test is for. A version trained on a couple of minutes is expected to lose to the cloned voice; about 10 minutes is the point to try in earnest.
 
 ## Narration jobs

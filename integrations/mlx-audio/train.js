@@ -3,7 +3,7 @@
 /**
  * Trained voice versions: fine-tune Qwen3-TTS on the voice dataset, compare, and switch.
  *
- *   train <profile> [--epochs 3] [--lr 2e-5] [--seed 42]   a new version from every ready clip, always starting from the base model
+ *   train <profile> [--epochs 10] [--lr 2e-6] [--seed 42]   a new version from every ready clip, always starting from the base model
  *   versions <profile>                                       versions, which one is active, what each was trained on
  *   compare <profile> <version> [--text "..."]               blind A/B: the same lines in the current voice and the version
  *   compare <profile> <version> --answer A,B,-               record the user's picks, then reveal and tally (--reveal: reveal only)
@@ -27,10 +27,14 @@ const BASE_MODEL = 'Qwen3-TTS-12Hz-1.7B-Base';
 const TOKENIZER = 'Qwen3-TTS-Tokenizer-12Hz';
 // One clip per step, 8 steps per update: the same 8 clips per update as the official script's 2 × 4,
 // with half the peak memory (long clips in pairs ran a 36 GB Mac out of memory).
-const DEFAULTS = { epochs: 3, lr: 2e-5, batchSize: 1, gradAccum: 8, seed: 42 };
+// lr 2e-6 x 10 epochs is upstream's step-by-step setting. Upstream's quick-start 2e-5 broke an 11.5-minute dataset
+// (about 100 updates; the model output endless noise), and on 2 minutes it barely moved the voice.
+const DEFAULTS = { epochs: 10, lr: 2e-6, batchSize: 1, gradAccum: 8, seed: 42 };
 const LIMITS = { epochs: [1, 50], lr: [1e-7, 1e-3] };
 const TRAIN_BASE_MS = 20 * 60 * 1000;
 const TRAIN_MS_PER_CLIP_EPOCH = 3000;
+// Measured on a 36 GB M5 Max: 891 s for 11 min 34 s of audio x 10 epochs, about 0.13 s per audio second per epoch.
+const EST_SECONDS_PER_AUDIO_SECOND_EPOCH = 0.13;
 const COMPARE_SEED = 42;
 const VERSION_ID = /^v(\d+)$/;
 const ID = /^[a-z0-9][a-z0-9-]{0,47}$/;
@@ -146,7 +150,8 @@ function trainCommand(args, ctx, { voicesDir }) {
     speaker: profile.id, ...settings, outDir: path.join(versionDir, 'model'),
   }, null, 2));
   console.log(`Training ${id} of "${profile.id}" from the base model on ${clips.length} clips (${ds.formatDuration(seconds)}), ${settings.epochs} epochs. `
-    + 'This takes a few minutes and uses most of the Mac\'s memory; don\'t render video meanwhile.');
+    + `This takes about ${Math.max(1, Math.ceil((seconds * settings.epochs * EST_SECONDS_PER_AUDIO_SECOND_EPOCH) / 60))} minutes `
+    + 'and uses most of the Mac\'s memory; don\'t render video meanwhile.');
 
   const r = ctx.run(env.python, ['-I', TRAIN, requestFile], {
     cwd: versionDir, timeoutMs: TRAIN_BASE_MS + clips.length * settings.epochs * TRAIN_MS_PER_CLIP_EPOCH, env: { PYTORCH_ENABLE_MPS_FALLBACK: '1' },
@@ -372,7 +377,7 @@ function useVersionCommand(args, ctx, { voicesDir }) {
 
 const commands = {
   train: {
-    usage: 'train <profile> [--epochs 3] [--lr 2e-5] [--seed 42] [--exclude-source <recording id,...>]',
+    usage: 'train <profile> [--epochs 10] [--lr 2e-6] [--seed 42] [--exclude-source <recording id,...>]',
     summary: 'train a new voice version from every ready dataset clip (on this Mac), optionally leaving recordings out',
     run: trainCommand,
   },

@@ -7,7 +7,7 @@ Runs in the separate training environment (PyTorch + qwen-tts), not the mlx-audi
 request.json:
     {"baseModel": dir, "tokenizer": dir, "finetuneDir": dir with the official dataset.py,
      "clips": [{"audio": wav, "text": str}], "refAudio": wav (24 kHz), "speaker": "lowercase-name",
-     "epochs": 3, "lr": 2e-5, "batchSize": 2, "gradAccum": 4, "seed": 42, "outDir": dir}
+     "epochs": 10, "lr": 2e-6, "batchSize": 1, "gradAccum": 8, "seed": 42, "outDir": dir}
 
 Prints JSON lines: {"event": "progress"|"epoch"|"done"|"error", ...}.
 

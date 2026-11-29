@@ -20,10 +20,10 @@ Commands below start with `node $NEXUS_HOME/scripts/nexus-integrations.js mlx-au
 
 ## 2. Train
 
-Run `mlx-audio train <profile>`. Keep the default 3 epochs unless the user asks otherwise (`--epochs N`).
+Run `mlx-audio train <profile>`. Keep the defaults (10 epochs, learning rate 2e-6) unless the user asks otherwise (`--epochs N`, `--lr X`). Don't raise the learning rate toward 2e-5: on about 10 minutes of audio that produced a version that only made noise.
 
 - Every run starts fresh from the base model and uses every ready clip. Nothing carries over from earlier versions, and older versions are kept.
-- It needs most of the Mac's GPU memory (about 25 GB) for a few minutes. Ask the user to pause video rendering or other heavy work first. Allow a long timeout: about 30 minutes, plus 10 seconds per minute of audio.
+- It needs most of the Mac's GPU memory (about 18 to 25 GB) for a while: roughly 80 seconds per minute of audio at 10 epochs (about 15 minutes for 11.5 minutes of audio). Ask the user to pause video rendering or other heavy work first. Allow a long timeout: about 10 minutes, plus 80 seconds per minute of audio. If your tool limits how long a command can run, run it in the background and wait for it to finish.
 - It never changes which voice narration uses.
 
 If it fails, report the error and the log path it prints. Usual causes:
@@ -33,6 +33,8 @@ If it fails, report the error and the log path it prints. Usual causes:
 ## 3. Blind listening test
 
 Run `mlx-audio compare <profile> <new version>`. It renders three lines in the current voice and in the new version, labelled A and B at random, plus a listening page. Don't look up or guess which side is which.
+
+If `compare` says the version is **broken** (it never stopped talking), no test was made. Tell the user, offer to delete that version's folder under `versions/` (never the active one), and offer to train again with a lower learning rate, for example half the one it used (`--lr`).
 
 ## 4. Listen and decide
 

@@ -82,14 +82,14 @@ test('[mocked training] train makes v1 from the ready clips only, starting from 
   assert.match(req.refAudio, /takes[/\\]calm\.wav$/, 'the default take is the reference');
   assert.equal(req.speaker, 'narrator');
   assert.match(req.baseModel, /Qwen3-TTS-12Hz-1\.7B-Base$/);
-  assert.deepEqual([req.epochs, req.lr, req.batchSize, req.gradAccum, req.seed], [3, 2e-5, 1, 8, 42], 'one clip per step, 8 per update');
+  assert.deepEqual([req.epochs, req.lr, req.batchSize, req.gradAccum, req.seed], [10, 2e-6, 1, 8, 42], 'one clip per step, 8 per update');
   assert.equal(req.outDir, path.join(s.versionDir('v1'), 'model'));
 
   const v = JSON.parse(fs.readFileSync(path.join(s.versionDir('v1'), 'version.json'), 'utf8'));
   assert.equal(v.contract, 'nexus.voice-version/v1');
   assert.deepEqual([v.id, v.speaker, v.trainedOn.clips, v.trainedOn.seconds, v.trainedOn.referenceTake], ['v1', 'narrator', 2, 8, 'calm']);
   assert.deepEqual(v.trainedOn.sources, ['rec-a']);
-  assert.deepEqual(v.result.meanLossByEpoch, [15, 14, 13]);
+  assert.deepEqual(v.result.meanLossByEpoch, [15, 14, 13, 12, 11, 10, 9, 8, 7, 6]);
   assert.equal(s.profile().activeVersion, undefined, 'training never switches the voice');
   assert.match(r.stdout, /compare narrator v1/);
 
@@ -339,7 +339,7 @@ test('[mocked] versions lists what each version was trained on and which one is 
   s.run(['use-version', 'narrator', 'v1']);
   const out = s.run(['versions', 'narrator']).stdout;
   assert.match(out, /uses: trained version v1/);
-  assert.match(out, /v1 \(active\) .* 2 clips, 8 s, 3 epochs, final loss 13, chosen /);
+  assert.match(out, /v1 \(active\) .* 2 clips, 8 s, 10 epochs, final loss 6, chosen /);
 });
 
 test('dataset remove deletes one recording\'s entry, clips, and audio copy, and nothing else', () => {
