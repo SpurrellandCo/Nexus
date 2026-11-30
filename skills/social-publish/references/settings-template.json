@@ -1,0 +1,23 @@
+{
+  "_about": "Settings for the social-publish skill, saved on this machine only (never in the skill). Each value is the default filled in on every post; the approval summary shows them, so one post can differ.",
+  "tiktok": {
+    "_about_visibility": "Who can watch: Everyone, Friends or Only you (as worded on TikTok's form).",
+    "visibility": "Everyone",
+    "allow_comments": true,
+    "allow_duet": true,
+    "allow_stitch": true,
+    "_about_disclose": "TikTok's 'Disclose post content' switch: none, your-brand (promoting yourself or your own business) or branded (paid by a third party).",
+    "disclose": "none",
+    "_about_ai_label": "TikTok's 'AI-generated content' switch: on, off, or when-cloned-voice (on only when the brand's video.voice is a cloned voice profile, not 'own').",
+    "ai_label": "when-cloned-voice"
+  },
+  "instagram": {
+    "_about_route": "business-suite (Meta Business Suite's reel composer, which can schedule) is the only route so far.",
+    "route": "business-suite",
+    "share_to_feed": true,
+    "_about_also_facebook": "Also post the reel to the brand's Facebook Page from the same composer.",
+    "also_facebook": false,
+    "_about_ai_label": "Instagram's AI label: on, off, or when-cloned-voice.",
+    "ai_label": "when-cloned-voice"
+  }
+}
