@@ -1,6 +1,6 @@
 # Nexus - Claude Code Configuration Inventory
 
-This is a reference of every agent, skill, slash command, and hook installed in the Nexus configuration (repo: `~/.nexus`, linked into `~/.claude`). The Agents, Skills, and Slash Commands sections are regenerated automatically by `scripts/generate-inventory.js` (Stop hook, daily sync, and `update.sh`) — do not hand-edit them. The Hooks section is hand-maintained and preserved as-is. Last generated: 2026-11-24 at 19:40:53.
+This is a reference of every agent, skill, slash command, and hook installed in the Nexus configuration (repo: `~/.nexus`, linked into `~/.claude`). The Agents, Skills, and Slash Commands sections are regenerated automatically by `scripts/generate-inventory.js` (Stop hook, daily sync, and `update.sh`) — do not hand-edit them. The Hooks section is hand-maintained and preserved as-is. Last generated: 2026-11-30 at 07:11:05.
 
 ## Agents
 
@@ -729,6 +729,12 @@ Skills are deep, actionable reference materials organized by topic. They provide
 |-------|-------------|
 | `social-content` | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' 'viral content,' 'what should I post,' 'repurpose this content,' 'tweet ideas,' 'LinkedIn carousel,' 'social media strategy,' 'grow my following,' 'TikTok video,' 'Reels,' 'Shorts,' 'video script,' 'video hook,' 'short-form video,' or 'create a reel.' Use this for social media content creation, repurposing, scheduling, and short-form video scripting. For broader content strategy, see content-strategy. For paid video ads, see ad-creative. |
 
+### social-publish
+
+| Skill | Description |
+|-------|-------------|
+| `social-publish` | Post or schedule a finished reel on TikTok and Instagram through the user's own signed-in browser, for the cases the platforms' APIs can't do (TikTok's API only makes drafts; Instagram's API can't schedule). Reads one piece's records (status file and posting kit - the video or TikTok cut, cover, caption and planned date for each account), shows one summary for approval, then fills in TikTok Studio and Meta Business Suite, schedules at the planned time (or posts now), checks the platform shows it, and records the post so the Content Board app and content-backlog never post it twice. YouTube stays with Content Board's own posting. On first use it runs a short setup and saves the user's defaults on their own machine. Use when the user asks to post, publish or schedule a reel or video on TikTok or Instagram, says "post this", "schedule it on TikTok", or wants a piece that's ready to post put out. |
+
 ### stack-scout
 
 | Skill | Description |
@@ -1004,7 +1010,7 @@ Hook runs at session conclusion.
 ## Summary
 
 - **Agents:** 45
-- **Skills:** 186
+- **Skills:** 187
 - **Slash Commands:** 83
 - **Hook Events:** 7 (PreToolUse, PreCompact, SessionStart, PostToolUse, PostToolUseFailure, Stop, SessionEnd)
 
