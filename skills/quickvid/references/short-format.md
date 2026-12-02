@@ -53,8 +53,10 @@ the line best, not whatever is easiest:
 
 Show the user a table: line number, the words, what's on screen, and the source behind any claim. Offer two or three
 alternative hooks. When the script follows a trending format, name the trend, its stage (rising or peaked) and
-where it was seen, and offer the default-format version as the alternative. Wait for approval: this is where their
-taste matters, and it's the expensive thing to redo.
+where it was seen, and offer the default-format version as the alternative. When the brand posts video to YouTube and the
+script will clearly run past 3 minutes (about 540 words at three words a second), say so with the table: YouTube will post
+it as a regular video, not a Short (step 7), and a series of shorter parts is the other way to go. Wait for approval: this
+is where their taste matters, and it's the expensive thing to redo.
 
 ## 2. Recording sheet
 
@@ -140,8 +142,8 @@ Look at a frame per overlay before showing the user.
 number), each a big subject in the centre square with 2 to 5 huge words (never the hook line typed over a frame), rendered
 with `QV/scripts/thumbnail.py`, checked in its grid preview, and shown side by side for the user to pick. The chosen
 one is then made once per platform the brand posts video to (`--platforms`, from its accounts that take video), each
-1080x1920 cover laid out for that platform's grid crop; a 1280x720 thumbnail (`--wide`) is only for a long YouTube
-video. The video's first frame shows the chosen cover's words.
+1080x1920 cover laid out for that platform's grid crop; a 1280x720 thumbnail (`--wide`) is only for a video over 3
+minutes (below). The video's first frame shows the chosen cover's words.
 
 **Copy:** read `QV/references/publish-copy.md` for limits, then write `.quickvid/publish.md`, a section per platform,
 ready to paste, with character counts beside anything limited. Lead with the research's search phrase and hashtags:
@@ -154,6 +156,24 @@ ready to paste, with character counts beside anything limited. Lead with the res
   the CTA; 3-5 hashtags.
 - **YouTube Shorts:** a title of 100 characters or fewer, keyword first; a description with the hook line and what it
   does, then the channel skill's links; 3-5 tags plus `#Shorts`.
+
+**Over 3 minutes: a regular YouTube video.** YouTube makes a square or vertical video a Short only when it runs 3 minutes
+or less; a longer one is posted as a regular video, whatever its copy says. So when the brand posts video to YouTube,
+check the finished video's length with `ffprobe` once it's rendered (never the script's estimate: the edit changes it).
+Up to 180 s, everything above stands. Over 180 s, only YouTube's part of the kit changes:
+
+- **Thumbnail:** render the chosen concept with `youtube` left out of `--platforms` and `--wide` added. YouTube's
+  thumbnail is then `<slug>-thumbnail-youtube.jpg` (1280x720), listed in `Covers:` for YouTube only. It has no grid
+  preview: look at it at small size, and move `--focus` if the subject is cut off.
+- **Copy:** the section heading is `## YouTube`, not `YouTube Shorts`. The title is as for a Short. The description opens
+  with the hook line and what the video covers, then the chapters, then the channel skill's links. 3-5 tags, without
+  `#Shorts`.
+- **Chapters:** one per step, each a timestamp and a short name for what that part shows, the times taken from
+  `.quickvid/timing.json` (each line's `reelStart`, in seconds, written as `mm:ss`). YouTube shows chapters only when the
+  first is `00:00`, there are at least three in ascending order, and each runs at least 10 s: fold a short step into the
+  one before it, and leave chapters out when the video can't make three. A Short never gets chapters (YouTube doesn't
+  show them on Shorts).
+- TikTok and Instagram are unchanged.
 
 **Sound:** when the research names a trending sound, put it at the top of each platform's section: its name, how to
 add it while posting (under the original audio, turned well down so the voice stays clear), and for a business account
@@ -178,5 +198,6 @@ file and caption against the policy's "never" list.
 ## 8. Hand off
 
 Report the final video's path and length, the thumbnails, `publish.md`, and anything the channel skill lists to do
-before posting. Earlier versions stay in `Final/` until the video is posted; a channel skill may clear them out then
+before posting. When it runs over 3 minutes and the brand posts video to YouTube, say that YouTube will post it as a
+regular video, with the wide thumbnail and chapters (step 7). Earlier versions stay in `Final/` until the video is posted; a channel skill may clear them out then
 (reel does).

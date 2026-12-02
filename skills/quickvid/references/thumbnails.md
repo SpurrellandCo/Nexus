@@ -11,7 +11,7 @@ frame with the hook line typed over it. Research behind these rules: 2026-11-24 
 | TikTok | The profile grid, search results, sound and hashtag pages. The For You feed autoplays the video instead. | 1080x1920. The grid crops it to roughly the centre (sources disagree between a square and 3:4), so design for the centre square. |
 | Instagram | The profile grid (a 3:4 crop, the centre 1080x1440), the Reels tab and Explore. The feed autoplays. | 1080x1920, through "Edit cover" when posting. |
 | YouTube Shorts | Search, the channel page, subscriptions and home. The Shorts feed autoplays. | The vertical cover, uploaded in YouTube Studio on a computer (custom Shorts thumbnails reached creators from July 2026; the account must be verified). A 16:9 thumbnail on a vertical video is replaced by an auto-generated 4:5 one, so never give a Short a wide thumbnail. |
-| A long YouTube video | Everywhere it's listed. | 1280x720 (`--wide`). YouTube Studio's Test & Compare tries up to three thumbnails on a long video. |
+| A long YouTube video (a vertical one over 3 minutes is one too: YouTube makes it a Short only up to 3 minutes) | Everywhere it's listed. | 1280x720 (`--wide`), never the vertical cover. YouTube Studio's Test & Compare tries up to three thumbnails on a long video. |
 
 In every feed that autoplays, **the first second is the thumbnail**: open the video on the payoff visual with the
 cover's words on screen, so the feed and the grid agree.
@@ -73,7 +73,9 @@ cover's words on screen, so the feed and the grid agree.
    `--platforms instagram,tiktok,youtube`). Each comes out as `<slug>-cover-<platform>.jpg`, laid out inside that
    platform's own grid crop (Instagram 3:4, YouTube 4:5, TikTok the centre square; any other platform the centre
    square), so every account gets a cover made for it. Look at each one's grid preview, then list them in
-   `publish.md`'s `Covers:` line, one per platform, and name each in its platform's section.
+   `publish.md`'s `Covers:` line, one per platform, and name each in its platform's section. When the finished video
+   runs over 3 minutes, YouTube posts it as a regular video: leave `youtube` out of `--platforms`, add `--wide`, and
+   list `<slug>-thumbnail-youtube.jpg` (1280x720) for YouTube instead (`short-format.md`, step 7).
 7. **Match the opening.** The video's first frame shows the same words on the same image.
 8. **Learn from it.** After posting, which cover went out and how the video did belongs in the brand profile's "What
    has worked" (the brand-profile skill's "add what's working").
@@ -94,6 +96,10 @@ A carousel's first slide is its cover: the same rules apply.
 - Kapwing, Instagram's grid: https://www.kapwing.com/resources/instagrams-new-grid-layout-size-and-dimensions-2025/
 - TokPortal and HeyOrca, TikTok cover size and grid crop: https://www.tokportal.com/learn/tiktok-cover-photo-size-strategy-ctr
   and https://www.heyorca.com/blog/tiktok-media-specs-best-practices-2026
+- YouTube Help, three-minute Shorts (square or vertical up to 3 minutes is a Short; longer is a regular video; read
+  2026-12-01): https://support.google.com/youtube/answer/15424877
+- YouTube Help, video chapters (first at 00:00, at least three, each at least 10 s; read 2026-12-01):
+  https://support.google.com/youtube/answer/9884579
 
 Most of these are vendor guides whose crop figures disagree; the centre-square rule covers all of them. Check a cover
 in each app's own preview before posting, and trust the brand's own results over any rule here.

@@ -9,6 +9,10 @@ Written for phase 7 of the quickvid skill. Limits are the platforms' own; count 
 | Instagram Reels | no separate title | caption up to 2,200 characters, but only the first ~125 show before "more" | up to 30 hashtags; 3–8 reads better than a wall |
 | TikTok | no separate title | caption up to 2,200 characters, hashtags inline | 3–6, mixed broad and specific |
 | YouTube Shorts | up to 100 characters, keyword first | description up to 5,000 characters; the first 2 lines show | `#Shorts` plus 3–5 |
+| YouTube, a video over 3 minutes | up to 100 characters, keyword first | as for a Short, with chapters after the opening lines (`short-format.md`, step 7) | 3–5, no `#Shorts` |
+
+YouTube makes a square or vertical video a Short only when it runs 3 minutes or less; over that it is a regular video,
+so its section is headed `## YouTube` and its thumbnail is the wide one (`short-format.md`, step 7).
 
 ## Rules that hold everywhere
 
@@ -74,8 +78,8 @@ The lines the tools rely on:
   `video:` names in the piece's status file (or calls the video unconfirmed when there is none), and the Content Board
   won't schedule the video until the `Video:` line is there.
 - **`Covers:`** on its own line: each cover or thumbnail path in backticks (relative to the output folder, like `Video:`), followed by the places it's for in brackets.
-- **`## <place>`** headings, one per place: `TikTok`, `Instagram Reel`, `YouTube Shorts`, or the platform's name for any
-  other (`Facebook`, `Threads`). The app gives each section to the account whose platform name starts the heading.
+- **`## <place>`** headings, one per place: `TikTok`, `Instagram Reel`, `YouTube Shorts` (`YouTube` for a video over 3
+  minutes), or the platform's name for any other (`Facebook`, `Threads`). The app gives each section to the account whose platform name starts the heading.
 - **Labelled fields** inside a section: `Cover text:`, `Caption`, `Title`, `Description`, `Tags` or `Hashtags`, each
   followed by its count in brackets if it has a limit, then a colon. The text follows on the same line or the lines
   below, up to the next label, a `---` rule or the next heading, and is copied exactly as written. A bold label
