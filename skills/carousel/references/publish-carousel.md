@@ -4,7 +4,9 @@
 Content Board app read to see that the slides are ready. It has the shape of a reel's kit
 (`$NEXUS_HOME/skills/quickvid/references/publish-copy.md`), with a `Slides:` line where a reel has a `Video:` line. Write it
 after the slides are rendered and the piece is `made`, from the approved copy (`copy.md`), the brief and the listing: the same
-claims, the same numbers, nothing new.
+claims, the same numbers, nothing new. Each account's caption follows its platform's file
+(`$NEXUS_HOME/skills/quickvid/references/platforms/<platform>.md`: caption and hashtag limits, where a link can be clicked,
+affiliate links, disclosure), then the brand profile's "Per platform" line for it.
 
 ## The header
 
@@ -36,7 +38,7 @@ Each section holds:
   ```
   node -e 'console.log([...process.argv[1]].length)' "<caption>"
   ```
-- `Hashtags:` a few that fit (Instagram up to 30 but 3 to 8 reads better, TikTok 3 to 6, the others 3 to 5).
+- `Hashtags:` 3 to 5 that fit (Instagram and TikTok take 5 at most: their platform files).
 - `Alt text:` where the platform has a field for it: one line for each slide, `Slide <n>: <what it shows>`, from the `Alt:` lines
   of `copy.md`. TikTok's photo post has none, so its section has none.
 

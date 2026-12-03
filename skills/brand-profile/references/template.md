@@ -41,7 +41,16 @@ Updated: <YYYY-MM-DD>
 
 - Goal: <followers, clicks, sales, leads>
 - Call to action: "<the line each post ends on>"
-- On TikTok: <a follow or comment ask only, if the account is a TikTok Shop creator: no other site, no "link in bio">
+
+## Per platform
+
+<!-- This brand's choices on each platform it posts to, one line each. What a platform allows or bans for every brand is
+in its own file (the quickvid skill's references/platforms/); only what this brand does there goes here. -->
+
+- TikTok: <its call to action (a TikTok Shop creator: a follow or comment ask only, no other site, no "link in bio"),
+  affiliate links, anything else>
+- Instagram: <where its links go, affiliate links, anything else>
+- YouTube: <links and affiliate links in a long video's description, Shorts, anything else>
 
 ## Sources and claims
 

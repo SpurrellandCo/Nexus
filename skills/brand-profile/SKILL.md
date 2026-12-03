@@ -52,13 +52,19 @@ user can reply "yes", correct it, or skip it. Say they can answer in their own w
 6. **Voice and tone.** How it sounds: plain or playful, words to use and to avoid, face on camera or voice only, any
    catchphrase or sign-off.
 7. **Goal and call to action.** What success looks like (followers, link clicks, sales, leads) and the line each post ends
-   on. Ask whether the brand's TikTok account is a TikTok Shop creator (an affiliate or seller): if so, its TikTok call to action
-   is a follow or comment ask only, with no other site and no "link in bio" (`$NEXUS_HOME/skills/quickvid/references/platform-policy.md`).
-8. **Sources and claims.** Where facts must come from, what is never claimed, and any disclosure (affiliate links,
+   on.
+8. **Per platform.** For each platform the brand posts to (its accounts from step 1), what this brand does differently
+   there: where its links and affiliate links go, its call to action, its length or format. Draw the suggested answers
+   from that platform's own file in `$NEXUS_HOME/skills/quickvid/references/platforms/` (what the platform allows for every
+   brand), so the suggestions never break its rules. Ask whether the brand's TikTok account is a TikTok Shop creator (an
+   affiliate or seller): if so, its TikTok call to action is a follow or comment ask only, with no other site and no "link
+   in bio" (`platforms/tiktok.md`). Write here only this brand's choices; what holds for every brand stays in the platform's
+   file.
+9. **Sources and claims.** Where facts must come from, what is never claimed, and any disclosure (affiliate links,
    sponsored posts).
-9. **Style references.** Channels or creators whose style is close to what the user wants (to learn from, never to copy),
+10. **Style references.** Channels or creators whose style is close to what the user wants (to learn from, never to copy),
    and the brand's own best and worst posts so far, with why.
-10. **Anything else** a stranger making posts for this brand must know.
+11. **Anything else** a stranger making posts for this brand must know.
 
 Wait for the answers. Follow up once, only on what is vague or contradictory; don't re-ask what was answered.
 
@@ -86,5 +92,7 @@ it in the Content Board app (Settings, Edit brand) so captions and end cards mat
 After choosing the brand, a content skill reads `_brand.md` before anything else. Ideas are drawn from "Topics we cover"
 and checked against "Topics we never cover" (an off-profile request is flagged, and made only if the user still wants
 it); scripts and captions follow "Voice and tone" and end on the profile's call to action; formats and length start from
-"Formats"; facts follow "Sources and claims". The user's request in the moment always wins over the profile. If a brand
+"Formats"; facts follow "Sources and claims". The copy for each platform follows that platform's file
+(`$NEXUS_HOME/skills/quickvid/references/platforms/<platform>.md`) first, then the profile's "Per platform" line for it: the
+brand can choose less than a platform allows, never more. The user's request in the moment always wins over the profile. If a brand
 has no profile, the skill says so once, offers to run this skill, and otherwise carries on with the brand's settings.

@@ -210,7 +210,9 @@ If the render fails, read its error and fix the *script* or the plan — never w
 
 ### Phase 7: Title, caption and tags
 
-Read `references/publish-copy.md` first — it holds each platform's limits and the rules that matter.
+First read the file for each platform the video goes to, in `references/platforms/` (`tiktok.md`, `instagram.md`,
+`youtube.md`): its limits, where a link can be clicked, affiliate links and disclosure. Then read
+`references/publish-copy.md` for the rules that hold everywhere and the kit's shape.
 
 **Don't contradict the model's own page.** These videos often promote a model that already has a listing: in the model's upload folder when the piece
 names a model (`model:`), else beside the footage folder in `../upload info/`. When it is there, read it and keep to the same
@@ -219,8 +221,8 @@ claims, measurements and product name. Drafting that listing is not this skill's
 Then invoke `social-content` for the platforms the user is posting to:
 
 > "Write the posting copy for a [DURATION] second [PLATFORM] video about [PRODUCT]. The narration is: [SCRIPT]. The
-> footage shows: [INVENTORY SUMMARY]. For each platform give a caption whose first six words are the hook, and 3 to 8
-> hashtags. Claim nothing the video does not show."
+> footage shows: [INVENTORY SUMMARY]. For each platform give a caption whose first six words are the hook, and 3 to 5
+> hashtags (Instagram and TikTok take 5 at most). Claim nothing the video does not show."
 
 For YouTube, also invoke `ai-seo` for a keyword-led title and tags:
 
@@ -232,8 +234,9 @@ a `Video:` line naming the exact render and a `Covers:` line, then one section p
 paste, with the character count beside anything that has a limit, then `## Before posting`. Flag anything over a limit rather than trimming it silently. Show it to the
 user — this is copy they will post under their own name, so let them change it.
 
-Affiliate and Amazon links live in `~/.nexus-local/makerworld.json`. Use one only where it is clickable and belongs,
-such as a YouTube description, never in an Instagram or TikTok caption, and never invent one.
+Affiliate and Amazon links live in `~/.nexus-local/makerworld.json`. Use one only where the platform's file says a link
+can be clicked (a long YouTube video's description; never a Short's description, an Instagram or a TikTok caption), and
+never invent one.
 
 ## Options
 

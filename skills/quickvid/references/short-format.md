@@ -145,17 +145,19 @@ one is then made once per platform the brand posts video to (`--platforms`, from
 1080x1920 cover laid out for that platform's grid crop; a 1280x720 thumbnail (`--wide`) is only for a video over 3
 minutes (below). The video's first frame shows the chosen cover's words.
 
-**Copy:** read `QV/references/publish-copy.md` for limits, then write `.quickvid/publish.md`, a section per platform,
+**Copy:** read `QV/references/platforms/<platform>.md` for each platform the video goes to (its limits, links and
+disclosure) and `QV/references/publish-copy.md` for the kit's shape, then write `.quickvid/publish.md`, a section per platform,
 ready to paste, with character counts beside anything limited. Lead with the research's search phrase and hashtags:
 
 - **TikTok:** cover text; a keyword-led caption that names the thing and the task plainly (TikTok is searched like a
-  search engine); 4-6 hashtags inline; it ends on an engagement ask, never on another site, "link in bio" or a hashtag
-  that names another platform (`QV/references/platform-policy.md`). When there is a TikTok cut, the section starts with
+  search engine); 3-5 hashtags inline (TikTok takes 5 at most); it ends on an engagement ask, never on another site, "link in bio" or a hashtag
+  that names another platform (`QV/references/platforms/tiktok.md`). When there is a TikTok cut, the section starts with
   `Video:` and its path.
 - **Instagram Reel:** cover text; a caption whose first line is the hook, a short list of the steps or how it works,
   the CTA; 3-5 hashtags.
 - **YouTube Shorts:** a title of 100 characters or fewer, keyword first; a description with the hook line and what it
-  does, then the channel skill's links; 3-5 tags plus `#Shorts`.
+  does, and no links: a link in a Short's description can't be clicked (`QV/references/platforms/youtube.md` says where
+  links work instead); 3-5 tags plus `#Shorts`.
 
 **Over 3 minutes: a regular YouTube video.** YouTube makes a square or vertical video a Short only when it runs 3 minutes
 or less; a longer one is posted as a regular video, whatever its copy says. So when the brand posts video to YouTube,
@@ -180,8 +182,8 @@ add it while posting (under the original audio, turned well down so the voice st
 whether it's approved for business use. Never mix it into the video file (research step 3b says why). Otherwise write
 "original audio only".
 
-Every claim must be in the sources. Links go only where they're clickable (the YouTube description), never in
-Instagram or TikTok captions. Show the user the copy: it goes out under their name.
+Every claim must be in the sources. Links go only where they can be clicked (a long YouTube video's description), never
+in a Short's description or an Instagram or TikTok caption. Show the user the copy: it goes out under their name.
 
 **TikTok cut:** when the video's call to action sends viewers off TikTok ("it's on MakerWorld, link in bio", a store, an
 affiliate link), make TikTok its own file from the finished video. It keeps everything before the call-to-action line and

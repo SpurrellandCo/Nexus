@@ -1,18 +1,16 @@
 # Title, caption and tags: what each place needs
 
-Written for phase 7 of the quickvid skill. Limits are the platforms' own; count characters rather than guessing.
+Written for phase 7 of the quickvid skill, and for the carousel skill's posting kit.
 
-## Limits and shape
+## Each platform's own rules
 
-| Where | Title | Body | Tags |
-|---|---|---|---|
-| Instagram Reels | no separate title | caption up to 2,200 characters, but only the first ~125 show before "more" | up to 30 hashtags; 3–8 reads better than a wall |
-| TikTok | no separate title | caption up to 2,200 characters, hashtags inline | 3–6, mixed broad and specific |
-| YouTube Shorts | up to 100 characters, keyword first | description up to 5,000 characters; the first 2 lines show | `#Shorts` plus 3–5 |
-| YouTube, a video over 3 minutes | up to 100 characters, keyword first | as for a Short, with chapters after the opening lines (`short-format.md`, step 7) | 3–5, no `#Shorts` |
+Each platform's limits, where a link can be clicked, its affiliate rules and its disclosure settings are in its own
+file: `platforms/tiktok.md`, `platforms/instagram.md`, `platforms/youtube.md`. Read the file for each place the video is
+going before writing its section, and count characters rather than guessing. Then the brand profile's "Per platform" line
+says what this brand does there: it can do less than the platform allows, never more.
 
-YouTube makes a square or vertical video a Short only when it runs 3 minutes or less; over that it is a regular video,
-so its section is headed `## YouTube` and its thumbnail is the wide one (`short-format.md`, step 7).
+A platform with no file yet gets one before its first post: the same headings as the others, written from the
+platform's own help pages, with the date it was checked and its sources.
 
 ## Rules that hold everywhere
 
@@ -34,8 +32,9 @@ product name. The social copy and the model page have to agree.
 links for MakerWorld, including its 50-character name limit. Read the listing here for grounding only, and leave
 publishing to that skill.
 
-Affiliate and Amazon links live in `~/.nexus-local/makerworld.json`. Use one only where it is clickable and belongs,
-such as a YouTube description, never in an Instagram or TikTok caption, and never invent one.
+Affiliate and Amazon links live in `~/.nexus-local/makerworld.json`. Use one only where the platform's file says a link
+can be clicked (a long YouTube video's description; never a Short's description, an Instagram or a TikTok caption), and
+never invent one.
 
 ## What to write to `.quickvid/publish.md`
 
