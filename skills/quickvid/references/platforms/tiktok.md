@@ -76,8 +76,10 @@ video or caption.
   includes AI audio that "mimics the voice of a real person", so **a voice-over in the creator's own cloned voice needs the
   label on TikTok** (YouTube doesn't ask for it). Generic text-to-speech that isn't a recognisable person's voice doesn't,
   and nor does a voice-over the creator recorded.
-- Content Board's TikTok posting sets neither setting: turn them on in the TikTok app when posting (a video the app put
-  in TikTok's drafts is finished there), and list them in the kit's `## Before posting` when they apply.
+- Write them on the kit's `Labels:` line (`../publish-copy.md`): `Your brand`, `Branded content`, `AI-generated content`,
+  or `none`. Content Board sends TikTok a draft, and the draft can't carry either setting, so both are turned on in the
+  TikTok app before posting; a Content Board build that reads the `Labels:` line lists them in the steps for finishing the
+  draft, and the kit's `## Before posting` says them too.
 
 ## Sources
 

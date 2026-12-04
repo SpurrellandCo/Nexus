@@ -32,6 +32,8 @@ brand's order. The heading starts with the platform's name as the user knows it 
 `## Facebook`, `## Threads`, `## Pinterest`): the scanner gives the section to the account whose platform name starts the heading.
 Each section holds:
 
+- `Labels:` first: the labels the post needs on that platform, in its own words (`Paid partnership`, `AI info`, `Your brand`,
+  `Branded content`), or `Labels: none`, as the reel kit has it (`$NEXUS_HOME/skills/quickvid/references/publish-copy.md`).
 - `Caption (<n> / <limit>):` and the text, ready to paste. Count characters with a tool, not by eye. This counts code points, so
   an emoji is one, as the platforms count a caption (a shell's word-count tool can count bytes instead):
 

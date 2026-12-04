@@ -49,12 +49,19 @@ limited for a reason this page doesn't cover.
   Meta's own example is "a reel narrated with a realistic AI-generated voiceover", and it names no exception for the
   creator's own voice, so **a Reel narrated in the creator's own cloned voice gets the AI label**. A voice-over the
   creator recorded doesn't.
-- Content Board's Instagram posting sets neither label (its only Instagram option is `shareToFeed`): a Reel that needs one
-  is posted from the Instagram app, or the label is added there, and the kit's `## Before posting` says which.
+- Write them on the kit's `Labels:` line (`../publish-copy.md`): `Paid partnership`, `AI info`, or `none`. Meta's
+  Content Publishing API takes both when a Reel is posted (`is_paid_partnership`, Instagram API with Facebook Login only;
+  `is_ai_generated`), so a Content Board build that reads the `Labels:` line turns them on as it posts; an older build sets
+  neither, so add them in the Instagram app. A Paid partnership post needs the account's branded content tools turned on
+  in Instagram first, or Meta refuses it before anything is posted.
 
 ## Sources
 
-Checked 2026-12-02. Meta's help pages carry no dates of their own.
+Checked 2026-12-02 (the API lines 2026-12-03). Meta's help pages carry no dates of their own.
+
+- Labels through the API (`is_ai_generated`, 2026-06-22; `is_paid_partnership`, 2026-04-22):
+  https://developers.facebook.com/documentation/instagram-platform/changelog and
+  https://developers.facebook.com/documentation/instagram-platform/content-publishing
 
 - Hashtags: https://help.instagram.com/351460621611097 and the 5-hashtag announcement (2025-12-18):
   https://www.threads.com/@creators/post/DSalXGPCWM4

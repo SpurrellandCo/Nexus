@@ -7,7 +7,8 @@ Written for phase 7 of the quickvid skill, and for the carousel skill's posting 
 Each platform's limits, where a link can be clicked, its affiliate rules and its disclosure settings are in its own
 file: `platforms/tiktok.md`, `platforms/instagram.md`, `platforms/youtube.md`. Read the file for each place the video is
 going before writing its section, and count characters rather than guessing. Then the brand profile's "Per platform" line
-says what this brand does there: it can do less than the platform allows, never more.
+says what this brand does there: it can do less than the platform allows, never more. Each section starts with a
+`Labels:` line: the labels that post needs there, from the platform file's Disclosure part (see the list below).
 
 A platform with no file yet gets one before its first post: the same headings as the others, written from the
 platform's own help pages, with the date it was checked and its sources.
@@ -50,16 +51,19 @@ Video: `Final/<name>-V5.mp4` (27.0 s)
 Covers: `Final/<name>-cover.jpg` (Instagram, TikTok), `Final/<name>-thumb.jpg` (YouTube Shorts)
 
 ## TikTok
+Labels: Your brand
 Cover text: Your bench stays clear
 Caption (118 / 2200): Your bench stays clear…
 **Sound:** a trending sound, picked in the app
 
 ## Instagram Reel
+Labels: none
 Caption (118 / 2200):
 Your bench stays clear…
 Hashtags: #gridfinity #3dprinting …
 
 ## YouTube Shorts
+Labels: none
 Title (52 / 100): …
 Description: …
 Tags: …
@@ -85,6 +89,15 @@ The lines the tools rely on:
   (`**Caption** (118 / 2200):`) reads the same. A note that isn't posting copy (`**Sound:**`, `**Hook check:**`)
   needs a bold label, so it stays a note: a plain `Sound:` line would join the field above it and be copied into
   the post. Things to do by hand go in `## Before posting` instead.
+- **`Labels:`** as the FIRST line of each platform's section: the labels that post needs there, in the platform's own
+  words, or `Labels: none`. TikTok: `Your brand` (the creator's own product, their own model included), `Branded content`
+  (someone else's product, an affiliate link included), `AI-generated content` (a voice-over in the creator's cloned
+  voice, as quickvid narrates). Instagram: `Paid partnership` (an affiliate link or a brand deal), `AI info` (a cloned
+  voice). YouTube: `Includes paid promotion` (a brand deal), `Altered or synthetic content` (never for the creator's own
+  cloned voice). A voice-over the user recorded needs no AI label anywhere. Content Board shows the line beside the copy
+  and never posts it; where the platform's API takes a label it turns it on when it posts (Instagram, YouTube), and TikTok's
+  are turned on in the TikTok app. Keep it first: an older Content Board reads a `Labels:` line under another field as
+  part of that field.
 - **`## Before posting`** last: a bullet list of the things to do by hand before posting.
 
 Older kits that put `Video:` and `Covers:` on one line, or have no `Video:` line, still read; write new ones in the

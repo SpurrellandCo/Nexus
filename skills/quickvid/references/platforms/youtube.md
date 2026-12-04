@@ -69,10 +69,17 @@ reason this page doesn't cover, or a rule here no longer matches what YouTube St
   Content Board's YouTube connection carries this as the account's `containsSyntheticMedia` option.
 - **Made for kids:** turns off comments, notifications, cards and end screens and personalised ads, and rules out the
   Shopping affiliate program. Content Board's YouTube connection carries it as `madeForKids`.
+- Write the post's labels on the kit's `Labels:` line (`../publish-copy.md`): `Includes paid promotion`, `Altered or
+  synthetic content`, or `none` (the creator's own cloned voice is `none`). A Content Board build that reads the
+  `Labels:` line turns both on when it uploads (`paidProductPlacementDetails`, `containsSyntheticMedia`); otherwise set
+  them in YouTube Studio.
 
 ## Sources
 
-Checked 2026-12-02. YouTube's help pages carry no dates of their own.
+Checked 2026-12-02 (the API line 2026-12-03). YouTube's help pages carry no dates of their own.
+
+- Paid promotion and altered content through the API (`paidProductPlacementDetails`, `status.containsSyntheticMedia`):
+  https://developers.google.com/youtube/v3/docs/videos
 
 - Shorts length (up to 3 minutes): https://support.google.com/youtube/answer/15424877
 - Sharing links (Shorts links not clickable; advanced features): https://support.google.com/youtube/answer/13748639
