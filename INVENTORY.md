@@ -1,6 +1,6 @@
 # Nexus - Claude Code Configuration Inventory
 
-This is a reference of every agent, skill, slash command, and hook installed in the Nexus configuration (repo: `~/.nexus`, linked into `~/.claude`). The Agents, Skills, and Slash Commands sections are regenerated automatically by `scripts/generate-inventory.js` (Stop hook, daily sync, and `update.sh`) — do not hand-edit them. The Hooks section is hand-maintained and preserved as-is. Last generated: 2026-10-13 at 10:11:29.
+This is a reference of every agent, skill, slash command, and hook installed in the Nexus configuration (repo: `~/.nexus`, linked into `~/.claude`). The Agents, Skills, and Slash Commands sections are regenerated automatically by `scripts/generate-inventory.js` (Stop hook, daily sync, and `update.sh`) — do not hand-edit them. The Hooks section is hand-maintained and preserved as-is. Last generated: 2026-11-30 at 07:11:05.
 
 ## Agents
 
@@ -124,6 +124,12 @@ Skills are deep, actionable reference materials organized by topic. They provide
 |-------|-------------|
 | `ckm:brand` | Brand voice, visual identity, messaging frameworks, asset management, brand consistency. Activate for branded content, tone of voice, marketing assets, brand compliance, style guides. |
 
+### brand-profile
+
+| Skill | Description |
+|-------|-------------|
+| `brand-profile` | Write or update a brand's profile, `_brand.md` in the brand's content folder - what the brand or channel is, who it's for, what it covers and never covers, how it sounds, its goal and call to action, its formats, its rules for sources and claims, and what has and hasn't worked - so the content skills (reel, carousel, content-backlog, makerworld-idea) make ideas, scripts and captions that fit that brand instead of generic ones. Interviews the user (about ten questions, each with a suggested answer drawn from what the brand's settings, projects and posts already show), shows the profile for approval, then writes it. Use when the user says '/brand-profile', 'describe my channel', 'set up the profile for <brand>', 'the reel skill doesn't know what <brand> is', 'update what <brand> is about', or 'add what's working to <brand>'s profile', or when a content skill finds a brand with no profile. |
+
 ### brandcreator
 
 | Skill | Description |
@@ -147,6 +153,30 @@ Skills are deep, actionable reference materials organized by topic. They provide
 | Skill | Description |
 |-------|-------------|
 | `industrial-brutalist-ui` | Raw mechanical interfaces fusing Swiss typographic print with military terminal aesthetics. Rigid grids, extreme type scale contrast, utilitarian color, analog degradation effects. For data-heavy dashboards, portfolios, or editorial sites that need to feel like declassified blueprints. |
+
+### career-interview
+
+| Skill | Description |
+|-------|-------------|
+| `career-interview` | Interview the user about their resume one bullet at a time, drawing out the detail a one-line bullet leaves out (the situation, exactly what they did, the scale, the result and how it was measured, the tools, who it helped, the hard part, and proof), and save every answer into their private career log. Starts with the current master resume (the baseline), newest role first, then asks what each role is missing from the resume, and picks up where the last session stopped. Use when the user says '/career-interview', 'probe me on my resume', 'ask me questions about my resume', 'quiz me on my experience', 'help me add detail to my career log', or after a new master resume is made. |
+
+### career-log
+
+| Skill | Description |
+|-------|-------------|
+| `career-log` | Capture a career entry (an achievement, goal, project, metric, praise, promotion, certification or new skill) in the user's private career log while it's fresh, so later resumes draw on real, dated facts instead of memory. Works out which role and type it belongs to, asks only for what's missing (the number, the user's own part, who it helped), and appends it to that role's file. Also opens a new role, closes a goal with its result, and on first use builds the log from the resume that got the user their current job. Use when the user says '/career-log', 'log a win', 'add this to my career log', 'I just shipped/launched/finished...', 'new goal at work', 'I got promoted', or 'remember this for my resume'. |
+
+### career-review
+
+| Skill | Description |
+|-------|-------------|
+| `career-review` | Review the user's private career log every month or quarter, or before a job search: close out open goals with their results, fill in missing numbers and the user's own part on thin entries, confirm facts imported from old resumes, ask about quiet stretches, and keep the skills list current. Use when the user says '/career-review', 'review my career log', 'monthly check-in', 'quarterly review of my wins', 'what goals do I have open', or 'get my log ready for a job search'. |
+
+### carousel
+
+| Skill | Description |
+|-------|-------------|
+| `carousel` | Make a social-media carousel (a set of slides for Instagram, TikTok, LinkedIn, Facebook, Threads or Pinterest) for a project. Finds the project from a project folder, a model folder or an idea project, reads the user's photos, the brief and the MakerWorld listing, works out which of the brand's accounts take carousels and how many slides each allows, writes the slide copy and waits for the user's approval before anything is written, renders the slides on this machine at the exact size each platform takes (no online design service, no generated images, no network), then writes the posting kit for each account, records where each carousel was posted and clears out old versions. Use when the user asks for a carousel, a slideshow or swipe post, a multi-image post, or slides for a project or model, or wants a carousel beside a reel. |
 
 ### churn-prevention
 
@@ -177,6 +207,12 @@ Skills are deep, actionable reference materials organized by topic. They provide
 | Skill | Description |
 |-------|-------------|
 | `competitor-profiling` | When the user wants to research, profile, or analyze competitors from their URLs. Also use when the user mentions 'competitor profile,' 'competitor research,' 'competitor analysis,' 'profile this competitor,' 'analyze competitor,' 'competitive intelligence,' 'competitor deep dive,' 'who are my competitors,' 'competitor landscape,' 'competitor dossier,' 'competitive audit,' or 'research these competitors.' Input is a list of competitor URLs. Output is structured competitor profile markdown files. For creating comparison/alternative pages from profiles, see competitor-alternatives. For sales-specific battle cards, see sales-enablement. |
+
+### content-backlog
+
+| Skill | Description |
+|-------|-------------|
+| `content-backlog` | List every piece of content work that's started but not finished, for any of the user's brands - videos and carousels made but not posted (promo reels, tutorials, tech tips), and, for a brand that publishes 3D models on MakerWorld, listings drafted but not published, models built but not listed, models still being built and recent listings with no promo reel yet; plus tutorials in progress, saved and approved ideas. Reads the status files and records the content skills leave in each folder, so there's no separate list to keep in sync. Works out the brand from the folder it's run in, or the one the user names. When the user says something is done (posted, published, dropped), records it so it leaves the list. Use when the user asks what's in their content backlog, what they haven't finished, published or posted yet for a brand or channel, what to work on next, or says "/content-backlog". |
 
 ### content-strategy
 
@@ -374,6 +410,24 @@ Skills are deep, actionable reference materials organized by topic. They provide
 | Skill | Description |
 |-------|-------------|
 | `lead-magnets` | When the user wants to create, plan, or optimize a lead magnet for email capture or lead generation. Also use when the user mentions "lead magnet," "gated content," "content upgrade," "downloadable," "ebook," "cheat sheet," "checklist," "template download," "opt-in," "freebie," "PDF download," "resource library," "content offer," "email capture content," "Notion template," "spreadsheet template," or "what should I give away for emails." Use this for planning what to create and how to distribute it. For interactive tools as lead magnets, see free-tool-strategy. For writing the actual content, see copywriting. For the email sequence after capture, see email-sequence. |
+
+### makerworld-idea
+
+| Skill | Description |
+|-------|-------------|
+| `makerworld-idea` | Turn a 3D-print idea into an approved, buildable brief for MakerWorld, four ways. The user's own idea ("I want to make X") gets follow-up questions until it can be built. "Give me ideas" mines MakerWorld's Creator Center inspiration pages (popular searches, trends, trending Maker's Supply parts) and checks each lead against what's already published. A contest link, or "what contests are open", researches the contest and its entries. A tutorial request ("explain these Bambu Studio settings", "tutorial ideas") plans a short how-to or explainer video from official Bambu Lab sources (the Bambu Lab Wiki, Bambu Studio's tooltips), split into a series when the topic is big, and hands off to the reel skill's tutorial format instead of makerworld-model. Each way ends with 3 to 5 scored concepts (or one refined idea) for the user to approve, saved as a project folder with a brief and a piece for the board, then offers to hand off to makerworld-model. Use when the user wants to make something for MakerWorld, asks what to make, wants ideas or inspiration, shares a MakerWorld contest link, or wants a tutorial or explainer video about Bambu Studio, Bambu Lab printers or one of their models. |
+
+### makerworld-model
+
+| Skill | Description |
+|-------|-------------|
+| `makerworld-model` | Build a 3D-printable model from an approved MakerWorld brief. Picks up a brief from makerworld-idea (handed off, given as a path, or chosen from the brand's projects), asks only what the brief leaves open, copies the user's project template folder, designs around any Maker's Supply parts using their published dimensions, builds the model parametrically in Autodesk Fusion through the Fusion MCP server, exports and checks the STL, makes a Bambu Studio 3MF, renders three product and three lifestyle photos in Blender, and offers to hand off to makerworld-publish. Use when the user wants to build, model or design an idea for MakerWorld, or says "build it" after makerworld-idea. |
+
+### makerworld-publish
+
+| Skill | Description |
+|-------|-------------|
+| `makerworld-publish` | Publish a 3D model to the user's MakerWorld account from one folder of assets (Bambu Studio 3MF, real photos, optional STL/CAD, and the brief if makerworld-model built it). Always starts by asking for the folder path and a quick description of what the model is (both required; a brief.md in the folder supplies the description, parts list and contest), then measures the model, cleans the photos (GPS removed, 4:3 and 3:4 covers), drafts the name, description and tags (with any saved affiliate links), fills in the MakerWorld upload form in the user's signed-in browser, and stops before Publish. On first use it runs a short setup and saves the user's settings on their own machine. Use when the user asks to publish, upload, list or post a model on MakerWorld. |
 
 ### marketing-ideas
 
@@ -573,11 +627,23 @@ Skills are deep, actionable reference materials organized by topic. They provide
 |-------|-------------|
 | `programmatic-seo` | When the user wants to create SEO-driven pages at scale using templates and data. Also use when the user mentions "programmatic SEO," "template pages," "pages at scale," "directory pages," "location pages," "[keyword] + [city] pages," "comparison pages," "integration pages," "building many pages for SEO," "pSEO," "generate 100 pages," "data-driven pages," or "templated landing pages." Use this whenever someone wants to create many similar pages targeting different keywords or locations. For auditing existing SEO issues, see seo-audit. For content strategy planning, see content-strategy. |
 
+### quickvid
+
+| Skill | Description |
+|-------|-------------|
+| `quickvid` | Make a short product video from a folder of clips and photos, narrated in the user's own cloned voice. Use when the user wants to turn footage into a reel, short, TikTok, YouTube Short or product video — 'make a video from these clips', 'turn this footage into a reel', 'quickvid', 'cut this to my voice', 'make a short from this folder'. Orchestrates the brand, copywriting, social-content and ad-creative skills for the script, then renders deterministically with ffmpeg. For full open-ended productions with an agent driving an editor, see the video skill instead. |
+
 ### redesign-skill
 
 | Skill | Description |
 |-------|-------------|
 | `redesign-existing-projects` | Upgrades existing websites and apps to premium quality. Audits current design, identifies generic AI patterns, and applies high-end design standards without breaking functionality. Works with any CSS framework or vanilla CSS. |
+
+### reel
+
+| Skill | Description |
+|-------|-------------|
+| `reel` | Make a short vertical video (Instagram Reel, TikTok, YouTube Short) for any of the user's brands, then write the title, caption or description and tags for each platform and make the thumbnails. Three formats - promo (a product or a published MakerWorld model, from its model folder and listing), tutorial (a how-to or explainer such as Bambu Studio settings, from a tutorial project made by makerworld-idea, with claims from official sources only) and tech-tip (finds ranked tech-tip ideas, then a software walkthrough screen-recorded step by step with auto-zoom, or hardware the user films). Works out the brand from the folder (or the one the user names) and reads that brand's settings and accounts. Checks which formats and sounds are trending that week, writes the script, the user records the voice-over line by line, and the video is built with the quickvid tools; then records where it was posted and clears out the old render versions. With no topic given, it first researches what's current and trending for that brand and pitches ideas. Use when the user asks for a reel, short, TikTok or promo video, a video for one of their brands, what to post, a tutorial or how-to video, a tech tip, ideas for their tech channel, a walkthrough of an app or setting, after makerworld-publish, or when makerworld-idea hands off a tutorial. |
 
 ### referral-program
 
@@ -589,7 +655,19 @@ Skills are deep, actionable reference materials organized by topic. They provide
 
 | Skill | Description |
 |-------|-------------|
-| `Resume Builder` | Build a complete, polished resume end-to-end by orchestrating specialized skills for research, branding, copywriting, design, LinkedIn, and QA. Use when creating a new resume from scratch, overhauling an existing one, targeting a specific role or industry, or preparing a full job-search package including LinkedIn and cover letter. |
+| `resume-builder` | Build a complete, polished resume end to end, from the user's private career log when they keep one. Makes two kinds: a targeted resume for one job posting, which starts from the user's current master resume and is tailored to that role, and a new master resume, which becomes the baseline every later targeted resume starts from. Researches the role, picks the logged achievements that fit, sets the positioning, writes the copy, lays it out, checks it, and records what was sent where. Every bullet traces back to a logged fact, and nothing claims more than the user did. Optional LinkedIn copy. Use when the user wants a resume for a specific job, a new master or general resume, a full overhaul, a resume aimed at a new kind of role or industry, or a job-search package with LinkedIn. For changing an existing resume (adding a job, tailoring to one posting, a freshness pass) use resume-update. |
+
+### resume-update
+
+| Skill | Description |
+|-------|-------------|
+| `resume-update` | Update an existing resume instead of rebuilding it: add a new job, promotion, project, certification or achievement (pulled from the user's career log when they keep one); retarget it to a specific job posting or a new role; give a stale resume a freshness pass; or make a resume the user's new master, the baseline that targeted resumes start from. Reruns only the resume-builder phases the change needs, shows the changes for approval, and saves a new version beside the old one. Use when the user says '/resume-update', 'update my resume', 'add my new job to my resume', 'tailor my resume to this posting', 'refresh my resume', 'make this my new master resume', or pastes a job description alongside an existing resume. |
+
+### reverse-engineer-anything
+
+| Skill | Description |
+|-------|-------------|
+| `reverse-engineer-anything` | Reverse engineer native, managed, Electron/JavaScript, packaged, firmware, and browser targets with REA. Use shipped-artifact or requested runtime evidence to explain features, compare versions, decompile code, or guide a reconstruction. Skip REA for ordinary source-repository architecture analysis. |
 
 ### revops
 
@@ -651,6 +729,12 @@ Skills are deep, actionable reference materials organized by topic. They provide
 |-------|-------------|
 | `social-content` | When the user wants help creating, scheduling, or optimizing social media content for LinkedIn, Twitter/X, Instagram, TikTok, Facebook, or other platforms. Also use when the user mentions 'LinkedIn post,' 'Twitter thread,' 'social media,' 'content calendar,' 'social scheduling,' 'engagement,' 'viral content,' 'what should I post,' 'repurpose this content,' 'tweet ideas,' 'LinkedIn carousel,' 'social media strategy,' 'grow my following,' 'TikTok video,' 'Reels,' 'Shorts,' 'video script,' 'video hook,' 'short-form video,' or 'create a reel.' Use this for social media content creation, repurposing, scheduling, and short-form video scripting. For broader content strategy, see content-strategy. For paid video ads, see ad-creative. |
 
+### social-publish
+
+| Skill | Description |
+|-------|-------------|
+| `social-publish` | Post or schedule a finished reel on TikTok and Instagram through the user's own signed-in browser, for the cases the platforms' APIs can't do (TikTok's API only makes drafts; Instagram's API can't schedule). Reads one piece's records (status file and posting kit - the video or TikTok cut, cover, caption and planned date for each account), shows one summary for approval, then fills in TikTok Studio and Meta Business Suite, schedules at the planned time (or posts now), checks the platform shows it, and records the post so the Content Board app and content-backlog never post it twice. YouTube stays with Content Board's own posting. On first use it runs a short setup and saves the user's defaults on their own machine. Use when the user asks to post, publish or schedule a reel or video on TikTok or Instagram, says "post this", "schedule it on TikTok", or wants a piece that's ready to post put out. |
+
 ### stack-scout
 
 | Skill | Description |
@@ -711,11 +795,29 @@ Skills are deep, actionable reference materials organized by topic. They provide
 |-------|-------------|
 | `visual-validation` | Capture screenshots during and after UI implementation to visually validate that code changes match the intended design. Use when building UI, implementing design changes, or verifying layout after edits. Also use when the user says "check it looks right", "screenshot this", "validate visually", "does it look correct", "take a screenshot", "verify the UI", or "confirm the layout". Works with any local dev server. Pairs with ui-styling, design-system, page-cro, image-to-code-skill, and any coder agent doing frontend work. |
 
+### voice-inbox
+
+| Skill | Description |
+|-------|-------------|
+| `voice-inbox` | Process the voice dataset's drop folder (Voice Inbox) on demand: adds every recording or video waiting there to the voice training dataset, files each one under Added or Needs attention, and reports what was added and the new total. Use when the user says '/voice-inbox', 'process my voice inbox', 'add the recordings I dropped in', 'I put some audio in the voice inbox', or 'sync my voice recordings'. |
+
+### voice-listen
+
+| Skill | Description |
+|-------|-------------|
+| `voice-listen` | Open the user's waiting blind voice listening test (a trained voice version vs their current narration voice) as a page in the browser, where the user picks A or B for each line, sees which was which, and approves or declines switching to the new version. Use when the user says '/voice-listen', 'let me listen to the new voice', 'open the listening test', 'compare the voices', or 'approve the new voice'. The voice-train skill ends with these steps. |
+
 ### voice-take
 
 | Skill | Description |
 |-------|-------------|
-| `voice-take` | Add a new reference recording (a 'take') to a local voice profile used for cloned narration through the mlx-audio integration: converts a copy, transcribes it, adds it to the profile, and optionally renders a side-by-side listening test against the existing takes. Use when the user says '/voice-take <file>', 'add this recording to my voice', 'add a new take', 'here's more audio of my voice', or drops a voice memo meant to improve their narration voice. Also use when the user wants a script to read for recording a take ('give me something to read', '/voice-take' with no file). |
+| `voice-take` | Add a new reference recording (a 'take') to a local voice profile used for cloned narration through the mlx-audio integration: converts a copy, transcribes it, adds it to the profile, and optionally renders a side-by-side listening test against the existing takes. Use when the user says '/voice-take <file>', 'add this recording to my voice', 'add a new take', 'here's more audio of my voice', or drops a voice memo meant to improve their narration voice. Also use when the user wants a script to read for recording a take ('give me something to read', '/voice-take' with no file), or wants to grow or check the voice training dataset ('add this to my voice dataset', 'more training audio', 'how much voice data do I have', 'check my voice clips'). |
+
+### voice-train
+
+| Skill | Description |
+|-------|-------------|
+| `voice-train` | Train a new version of the user's narration voice on their voice dataset, locally, then run a blind A/B listening test against the current voice and switch only if the user picks the new one. Use when the user says '/voice-train', 'train my voice', 'retrain my voice', 'fine-tune my voice', 'make a new voice version', or asks which voice version is in use or to switch back to an earlier one. |
 
 ### vps-deployment
 
@@ -908,7 +1010,7 @@ Hook runs at session conclusion.
 ## Summary
 
 - **Agents:** 45
-- **Skills:** 170
+- **Skills:** 187
 - **Slash Commands:** 83
 - **Hook Events:** 7 (PreToolUse, PreCompact, SessionStart, PostToolUse, PostToolUseFailure, Stop, SessionEnd)
 

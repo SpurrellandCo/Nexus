@@ -108,6 +108,113 @@ node ~/.nexus/scripts/nexus-integrations.js mlx-audio add-take <profile> ~/Deskt
 
 What makes a good take: 15–30 s of clean speech in the same mic and room as your videos, read at the pace and energy you want, starting and ending on complete sentences.
 
+## Voice dataset (training material for fine-tuning)
+
+Takes are a few references the model copies from at generation time; adding more of them doesn't teach the model anything. A **fine-tune** does: training a model on many clips of your voice. The dataset collects those clips; **"Training a version"** below trains on them, only when asked (the `voice-train` skill, `/voice-train`).
+
+Each recording you add is:
+- copied as mono FLAC into `<voicesDir>/<profile>/dataset/sources/` (the original is only read);
+- transcribed with word timestamps by faster-whisper in OpenMontage's Python (`transcribe.py`, model `large-v3-turbo` unless `whisperModel` says otherwise; downloads are off, so download the model once first);
+- cut at sentence ends and pauses into 3–15 s clips: 24 kHz mono 16-bit WAV in `dataset/clips/`;
+- recorded in `dataset/dataset.json` (contract `nexus.voice-dataset/v1`). The same file added twice is recognised by its SHA-256 and skipped.
+
+A clip with a low-confidence word (probability under 0.5) is marked **check**: listen before training on it. **Ready** audio is clips marked auto or checked. Flags are a hint, not a guarantee: a misheard word can still score high, so spot-listen.
+
+### The drop folder (the easy way)
+
+Set it up once:
+
+```bash
+node ~/.nexus/scripts/nexus-integrations.js config mlx-audio 'datasetInbox=~/Library/Mobile Documents/com~apple~CloudDocs/Voice Inbox' datasetProfile=<profile>
+```
+
+Then put any audio or video file at the top level of that folder: from the Mac, or from iPhone Voice Memos or Photos (**Share → Save to Files → iCloud Drive → Voice Inbox**). The files wait there until the folder is processed. That happens either:
+- **by hand (the default):** run the `voice-inbox` skill (`/voice-inbox` in Claude Code), which shows what's waiting, runs `dataset inbox`, and reports the result; or run `mlx-audio dataset inbox` yourself;
+- **automatically:** `mlx-audio dataset watch on` installs a launchd job (`com.nexus.voice-inbox`) that runs whenever the folder changes, plus hourly as a catch-up, and shows a notification. `dataset watch off` removes it.
+
+Either way, each run:
+- waits until a file has stopped changing, so a recording that is still copying or syncing isn't read half-written;
+- adds the recording and moves it into `Added/`;
+- moves a recording it can't use into `Needs attention/`, with a `.txt` note saying why. Fix the problem and move the file back to retry;
+- leaves recordings where they are when the problem is the setup (OpenMontage, the Whisper model, a timeout), so the next run retries them.
+
+Files in subfolders, and files that aren't audio or video, are left alone.
+
+The automatic job needs macOS to let `node` access iCloud Drive: the first run asks, and you allow it. If it was denied, the notification says so: allow `node` in **System Settings → Privacy & Security → Files and Folders**. A major Node upgrade can make macOS ask again. Its log is `~/.cache/nexus-voice-inbox.log`.
+
+### Commands
+
+Prefix `node ~/.nexus/scripts/nexus-integrations.js mlx-audio dataset`:
+
+| Command | What it does |
+|---|---|
+| `add <profile> <file> [...]` | Adds recordings directly. |
+| `inbox [--profile id]` | Processes the drop folder once (what the watcher runs). |
+| `status <profile> [--check]` | Ready and to-check totals, and how far to 10, 30 and 60 minutes. `--check` lists the clips to listen to, with their WAV paths. |
+| `fix <profile> <clip> --text "exact words"` | Corrects a clip's transcript and marks it checked. Also `--checked` (it's right), `--exclude` (never train on it), `--include`. |
+| `remove <profile> --source <recordingId>` | Deletes one recording from the dataset: its entry, clips, and audio copy. The original file is kept, so `add` brings it back. To keep it on record but out of training, use `fix --source … --exclude` instead. |
+| `vocab <profile> "Name, Other name"` | Names Whisper should expect (products, places, people). Applies to recordings added afterwards. |
+| `watch on\|off\|status` | The drop-folder watcher (macOS). |
+
+### What to collect
+
+- **Only your voice:** no music, no other speakers. Narration with background music makes poor clips; exclude those (`fix --exclude`).
+- **Videos work the same as audio:** only the audio track is kept (as FLAC); the video itself isn't copied into the dataset. From iPhone Photos: **Share → Save to Files → Voice Inbox**. A video with no sound goes to `Needs attention/`. Formats: mov, mp4, m4v, webm, mkv, avi, mts, 3gp.
+- **Never your cloned voice:** don't add videos narrated by Nexus (the cloned voice). Training on the model's own output teaches it its mistakes; only recordings of you actually speaking belong here.
+- **Same mic and room as your videos**, at your normal pace and energy.
+- **Variety:** different topics and deliveries (explaining, upbeat, casual) are worth more than the same script read many times.
+- **How much:** about 10 minutes of ready audio for a first fine-tune, 30–60 minutes for a good one. Past an hour the gains level off.
+
+### Verified on this machine (2026-10-27)
+
+The three existing takes (85 s) went in with `large-v3-turbo` on the CPU in 18 s, giving 12 clips of 3.6–14.8 s. The `vocab` hint fixed names whisper-small had misheard ("Claude Code", "a sales report"). One word in 85 s was misheard without being flagged ("Four" heard as "or"), which is why the flags are only a hint.
+
+## Training a version (fine-tuning, on this Mac)
+
+A **version** is Qwen3-TTS 1.7B Base fine-tuned on the voice dataset: `train.py` runs the training step of the official [single-speaker fine-tuning script](https://github.com/QwenLM/Qwen3-TTS/tree/main/finetuning) (Apache-2.0) on Apple's GPU. It changes three things: `sdpa` attention instead of NVIDIA-only flash-attention, Accelerate's mixed precision off (the weights are already bf16), and only the last epoch is saved. The result is a `custom_voice` model whose only speaker is the voice; mlx-audio loads it as is, with no conversion.
+
+The usual way through is the `voice-train` skill (`/voice-train`): train, blind listening test, and switch only if you pick the new version. The commands, prefixed `node ~/.nexus/scripts/nexus-integrations.js mlx-audio`:
+
+| Command | What it does |
+|---|---|
+| `train <profile> [--epochs 10] [--lr 2e-6] [--seed 42]` | Trains the next version (`v1`, `v2`, …) from **every** ready clip (auto or checked), always starting from the base model. The default take is the reference recording. Nothing switches. The defaults are upstream's step-by-step setting; don't raise `--lr` toward upstream's quick-start 2e-5 (see below). |
+| `compare <profile> <version>` | Blind A/B test: three lines (or `--text "..."`) in the current voice and in the version, with seed 42 for both. `--answer A,B,-` records picks typed in the conversation (one per line, `-` for can't tell), then reveals which side was which and counts how many lines each voice won. `--reveal` reveals without recording. |
+| `listen <profile> [--minutes 30]` | Serves the newest unanswered test on 127.0.0.1 (under a random token; only its clips) and opens it in the browser. You pick A, B, or can't tell per line, submit, see the reveal, and, if the new version won, click **Switch** or **Keep**. The command waits until you're done (or for `--minutes` idle) and prints the outcome. The `voice-listen` skill (`/voice-listen`) wraps it. |
+| `use-version <profile> <version\|takes>` | Narrate with a version (sets `activeVersion` in `profile.json`), or go back to cloning from the takes. Switching re-renders narration the next time it's generated. |
+| `versions <profile>` | Every version, what it was trained on, and which one is active. |
+
+**How a version is stored:** in `<voicesDir>/<profile>/versions/<vN>/`. That folder holds `version.json` (contract `nexus.voice-version/v1`: what it was trained on, settings, loss per epoch, when it was chosen), `model/` (about 4 GB), `train-request.json` and `train.log`. A version is never changed after training. A failed run keeps only `versions/<vN>.failed.log`.
+
+**While a version is active:**
+- The profile reports kind `fine-tuned`, and narration uses the version's model in preset-speaker mode.
+- Its takes stay, for comparisons and switching back.
+- A scene's `take` is ignored with a warning.
+- Delivery instructions are refused: the base model wasn't trained for them.
+
+**Setting up the training environment (once, about 6 GB):**
+
+```bash
+R=~/.nexus-local/runtimes/qwen3-tts-train
+uv venv --python 3.12 "$R/venv"
+uv pip install --python "$R/venv/bin/python" qwen-tts==0.1.1 tensorboard
+"$R/venv/bin/hf" download Qwen/Qwen3-TTS-Tokenizer-12Hz --local-dir "$R/models/Qwen3-TTS-Tokenizer-12Hz"
+"$R/venv/bin/hf" download Qwen/Qwen3-TTS-12Hz-1.7B-Base --local-dir "$R/models/Qwen3-TTS-12Hz-1.7B-Base"
+mkdir -p "$R/finetuning" && curl -fsSL -o "$R/finetuning/dataset.py" \
+  https://raw.githubusercontent.com/QwenLM/Qwen3-TTS/022e286b98fbec7e1e916cb940cdf532cd9f488e/finetuning/dataset.py
+```
+
+`trainHome` points elsewhere if you keep it in another place. The SoX and flash-attn warnings at start-up are harmless.
+
+### Verified on this machine (2026-10-31, 36 GB M5 Max)
+
+- **Probe:** 11 clips (67 s), 12 training steps on `mps`, about 0.8 s per step, Metal memory peak 23 GB, no CPU fallbacks.
+- **v1:** 18 clips (2 min 1 s), 3 epochs. It trained in 20 s, with loss falling 12.3 → 8.9 → 8.0 and memory peaking at 25.7 GB.
+- **Loading:** Nexus's own worker loaded v1 directly (`custom_voice`, 1.7 s to load).
+- **Speech:** in the comparison, all six lines (both voices) were transcribed back word for word by Whisper.
+- **2e-5 breaks on real data (2026-11-28):** 133 clips (11 min 34 s), 3 epochs at 2e-5, about 100 updates. Loss fell normally (8.9 → 5.7), but the version produced loud, unbroken noise that never stopped (328 s for a 6 s line), in mlx-audio and in upstream's PyTorch inference alike, so the weights themselves were broken. `compare` refused it.
+- **2e-6 × 10 epochs works (2026-11-29):** the same 133 clips trained in 891 s (about 80 s per minute of audio), peak 17.9 GB, loss 12.5 → 7.8 and levelling off. Every line stopped on time, and it won the blind listening test 3–0 against the cloned voice.
+- **Not verified:** whether a version *sounds like you*. That's what the listening test is for. A version trained on a couple of minutes is expected to lose to the cloned voice; about 10 minutes is the point to try in earnest.
+
 ## Narration jobs
 
 ```json
@@ -177,4 +284,4 @@ A scene whose fingerprint changed, whose file is missing, or whose file was edit
 
 ## Tests
 
-`node --test ~/.nexus/scripts/tests/speech.test.js ~/.nexus/scripts/tests/mlx-audio.test.js`. These use synthetic WAVs and a **mocked** interpreter that speaks the worker protocol, labelled `[mocked]`; they never load a model. The real-model results are the ones listed above.
+`node --test ~/.nexus/scripts/tests/speech.test.js ~/.nexus/scripts/tests/mlx-audio.test.js ~/.nexus/scripts/tests/voice-dataset.test.js ~/.nexus/scripts/tests/voice-train.test.js`. The training tests **mock** the training environment and the speech worker. The dataset tests run ffmpeg for real on synthetic tones and **mock** Whisper with canned word timestamps. The others use synthetic WAVs and a **mocked** interpreter that speaks the worker protocol, labelled `[mocked]`; they never load a model. The real-model results are the ones listed above.
